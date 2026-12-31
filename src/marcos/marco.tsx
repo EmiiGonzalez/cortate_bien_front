@@ -76,7 +76,7 @@ export function Marco() {
             icono={MailWarning}
             accion={
               <Boton tam="sm" asChild>
-                <Link to="/verificar">Verificar email</Link>
+                <Link to={`/verificar?volver=${encodeURIComponent(pathname)}`}>Verificar email</Link>
               </Boton>
             }
           >

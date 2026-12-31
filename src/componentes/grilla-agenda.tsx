@@ -74,7 +74,7 @@ export function GrillaAgenda({ columnas, horarios, zona, alTocarHueco, alTocarBl
 
   return (
     <div ref={caja} className="overflow-auto rounded-tarjeta border bg-tarjeta lg:max-h-[calc(100dvh-13rem)]">
-      <div className="grid min-w-max" style={{ gridTemplateColumns: `3.5rem repeat(${columnas.length}, minmax(9.5rem, 1fr))` }}>
+      <div className="grid min-w-max" style={{ gridTemplateColumns: `3.5rem repeat(${columnas.length}, minmax(8rem, 1fr))` }}>
         <span className="sticky top-0 left-0 z-20 border-b bg-tarjeta" />
         {enColumna.map((c) => (
           <div
