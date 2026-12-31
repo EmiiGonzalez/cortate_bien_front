@@ -45,6 +45,8 @@ export default function NuevaBarberia() {
   const [horarios, setHorarios] = useState(HORARIO_TIPICO);
   const [atiendo, setAtiendo] = useState(true);
   const f = useForm({
+    // Se avanza por pasos, sin enviar: así el error se va al corregirlo.
+    mode: 'onTouched',
     resolver: zodResolver(esquema),
     defaultValues: {
       nombre: '',

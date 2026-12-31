@@ -16,7 +16,8 @@ interface Contexto {
 const SesionContexto = createContext<Contexto | null>(null);
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
-  const [dentro, setDentro] = useState(false);
+  // Si la raíz se vuelve a montar (por ejemplo, tras un error), la sesión sigue abierta.
+  const [dentro, setDentro] = useState(() => sesion.token() !== null);
   const [arrancando, setArrancando] = useState(sesion.hayMarca);
 
   useEffect(() => {

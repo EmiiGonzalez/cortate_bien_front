@@ -30,7 +30,7 @@ export function DialogoHorario(p: Props) {
       titulo={p.directo ? 'Cambiar el horario' : 'Proponer otro horario'}
       descripcion={
         p.directo
-          ? `Hoy lo tenés ${cuando(p.turno.inicio, p.turno.barberia.zonaHoraria).toLowerCase()}.`
+          ? `Horario actual: ${cuando(p.turno.inicio, p.turno.barberia.zonaHoraria).toLowerCase()}.`
           : `${otro} tiene que aceptarlo. Mientras tanto, el turno sigue ${cuando(p.turno.inicio, p.turno.barberia.zonaHoraria).toLowerCase()}.`
       }
     >
