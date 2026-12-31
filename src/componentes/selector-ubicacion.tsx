@@ -14,7 +14,7 @@ export interface Direccion {
 
 const OBELISCO: Punto = { lat: -34.6037, lng: -58.3816 };
 
-/** Dirección con autocompletado y pin para corregir. La ciudad la deduce la API de las coordenadas. */
+/** Dirección con autocompletado y pin para corregir. La ciudad la deduce la API. */
 export function SelectorUbicacion({
   valor,
   alCambiar,
@@ -27,7 +27,6 @@ export function SelectorUbicacion({
   const [texto, setTexto] = useState(valor?.direccion ?? '');
   const [abierto, setAbierto] = useState(false);
   const [ubicando, setUbicando] = useState(false);
-  const [ciudad, setCiudad] = useState<string | null>(null);
   const q = useDemorado(texto.trim(), 350);
   const { data: opciones = [], isFetching } = api.useQuery(
     'get',
@@ -42,7 +41,6 @@ export function SelectorUbicacion({
     const { data } = await http
       .GET('/ubicaciones/inverso', { params: { query: { lat, lng } } })
       .catch(() => ({ data: undefined }));
-    setCiudad(data?.ciudad?.nombre ?? null);
     if (data?.direccion) {
       setTexto(data.direccion);
       alCambiar({ direccion: data.direccion, latitud: lat, longitud: lng });
@@ -92,7 +90,6 @@ export function SelectorUbicacion({
                   onClick={() => {
                     setTexto(o.direccion);
                     setAbierto(false);
-                    setCiudad(null);
                     alCambiar(o);
                   }}
                 >
@@ -114,7 +111,7 @@ export function SelectorUbicacion({
       />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-tenue">
-          {valor ? (ciudad ? `Pin en ${ciudad}` : 'Arrastrá el pin hasta la puerta.') : 'Tocá el mapa para marcar el lugar.'}
+          {valor ? 'Arrastrá el pin hasta la puerta.' : 'Tocá el mapa para marcar el lugar.'}
         </p>
         <Boton variante="sutil" tam="sm" cargando={ubicando} onClick={() => void usarMiUbicacion()}>
           <LocateFixed /> Estoy en la barbería

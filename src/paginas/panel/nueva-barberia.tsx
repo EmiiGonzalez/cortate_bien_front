@@ -44,9 +44,10 @@ export default function NuevaBarberia() {
   const [faltaLugar, setFaltaLugar] = useState(false);
   const [horarios, setHorarios] = useState(HORARIO_TIPICO);
   const [atiendo, setAtiendo] = useState(true);
+  const [fallo, setFallo] = useState(false);
   const f = useForm({
-    // Se avanza por pasos, sin enviar: así el error se va al corregirlo.
-    mode: 'onTouched',
+    // Se avanza por pasos, sin enviar: así el error se va mientras se corrige.
+    mode: fallo ? 'onChange' : 'onTouched',
     resolver: zodResolver(esquema),
     defaultValues: {
       nombre: '',
@@ -74,7 +75,9 @@ export default function NuevaBarberia() {
 
   const seguir = async () => {
     if (paso === 1 && (!lugar || lugar.direccion.trim().length < 5)) return setFaltaLugar(true);
-    if (!(await f.trigger(PASOS[paso]!.campos))) return;
+    const bien = await f.trigger(PASOS[paso]!.campos);
+    setFallo(!bien);
+    if (!bien) return;
     if (paso < PASOS.length - 1) {
       setPaso(paso + 1);
       return window.scrollTo({ top: 0 });

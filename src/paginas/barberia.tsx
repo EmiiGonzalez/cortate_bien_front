@@ -200,7 +200,9 @@ function Contenido({ b }: { b: Ficha }) {
             <Mapa centro={{ lat: b.latitud, lng: b.longitud }} className="h-52 rounded-none border-0" />
             <div className="p-4">
               <p>{b.direccion}</p>
-              <p className="text-sm text-suave">{b.ciudad && `${b.ciudad.nombre}, ${b.ciudad.provincia.nombre}`}</p>
+              {b.ciudad && !b.direccion.includes(b.ciudad.nombre) && (
+                <p className="text-sm text-suave">{`${b.ciudad.nombre}, ${b.ciudad.provincia.nombre}`}</p>
+              )}
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${b.latitud},${b.longitud}`}
                 target="_blank"
