@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /panel
+Disallow: /turnos
+Disallow: /chats
+Disallow: /perfil
+Disallow: /invitacion
+Allow: /
